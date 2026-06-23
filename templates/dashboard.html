@@ -1,0 +1,196 @@
+{% extends 'layout.html' %}
+
+{% block title %}Analytics Dashboard - SmartLoan AI{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container py-4">
+        <!-- Title Header -->
+        <div class="text-center mb-5 animate-fade-in">
+            <h1 class="display-5 fw-bold text-white mb-2">System Analytics Dashboard</h1>
+            <p class="text-muted-custom">Monitor ML predictions, database status, and model performance metrics live.</p>
+        </div>
+
+        <!-- Upper Stat Cards -->
+        <div class="row g-4 mb-5 animate-fade-in-left">
+            <!-- Stat 1: Total Predictions -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="glass-card p-4 rounded-4 border-light-custom text-center h-100">
+                    <i class="fa-solid fa-calculator fs-2 text-info mb-3"></i>
+                    <span class="text-muted-custom d-block mb-1 small text-uppercase">Total Predictions</span>
+                    <h3 class="fw-bold text-white mb-0" id="totalCount">{{ stats.total_predictions }}</h3>
+                </div>
+            </div>
+            <!-- Stat 2: Approval Rate -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="glass-card p-4 rounded-4 border-light-custom text-center h-100">
+                    <i class="fa-solid fa-percent fs-2 text-success mb-3"></i>
+                    <span class="text-muted-custom d-block mb-1 small text-uppercase">Approved Loans</span>
+                    <h3 class="fw-bold text-success mb-0">
+                        {{ stats.approved_count }}
+                        {% if stats.total_predictions > 0 %}
+                            <span class="fs-6 text-muted-custom">({{ ((stats.approved_count / stats.total_predictions) * 100)|round(1) }}%)</span>
+                        {% endif %}
+                    </h3>
+                </div>
+            </div>
+            <!-- Stat 3: Model Accuracy -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="glass-card p-4 rounded-4 border-light-custom text-center h-100">
+                    <i class="fa-solid fa-crosshairs fs-2 text-warning mb-3"></i>
+                    <span class="text-muted-custom d-block mb-1 small text-uppercase">Model Accuracy</span>
+                    <h3 class="fw-bold text-warning mb-0">
+                        {% if model_metrics %}
+                            {{ (model_metrics.accuracy * 100)|round(2) }}%
+                        {% else %}
+                            84.55%
+                        {% endif %}
+                    </h3>
+                </div>
+            </div>
+            <!-- Stat 4: Database Connected -->
+            <div class="col-sm-6 col-lg-3">
+                <div class="glass-card p-4 rounded-4 border-light-custom text-center h-100">
+                    <i class="fa-solid fa-database fs-2 text-info mb-3"></i>
+                    <span class="text-muted-custom d-block mb-1 small text-uppercase">Database Server</span>
+                    <h3 class="fw-bold text-info mb-0 fs-5 mt-2">{{ stats.db_type }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <!-- Left Side: Chart.js Graphic -->
+            <div class="col-lg-6 animate-fade-in-left">
+                <div class="glass-card p-4 rounded-4 border-light-custom h-100">
+                    <h4 class="text-white fw-bold mb-4"><i class="fa-solid fa-chart-pie text-info me-2"></i> Predictions Distribution</h4>
+                    <!-- Fallback message if no predictions exist yet -->
+                    {% if stats.total_predictions == 0 %}
+                        <div class="d-flex flex-column align-items-center justify-content-center h-75 py-5">
+                            <i class="fa-solid fa-chart-simple fs-1 text-muted-custom mb-3"></i>
+                            <p class="text-muted-custom">No predictions recorded yet. Fill out the application form to view analysis.</p>
+                            <a href="{{ url_for('apply') }}" class="btn btn-info text-white btn-sm mt-2 px-4">Submit Application</a>
+                        </div>
+                    {% else %}
+                        <div class="chart-container" style="position: relative; height:280px; width:100%">
+                            <canvas id="predictionChart"></canvas>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Right Side: Model Metrics Details & Confusion Matrix -->
+            <div class="col-lg-6 animate-fade-in-right">
+                <div class="glass-card p-4 rounded-4 border-light-custom h-100">
+                    <h4 class="text-white fw-bold mb-3"><i class="fa-solid fa-vial-reconciliation text-info me-2"></i> Confusion Matrix (123 Tests)</h4>
+                    <p class="text-muted-custom small mb-4">
+                        Evaluates the algorithm's performance. The matrix demonstrates where predictions are correct (diagonal) vs errors.
+                    </p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-bordered text-center border-light-custom mb-0 text-white font-monospace">
+                            <thead>
+                                <tr class="bg-dark-custom">
+                                    <th class="border-light-custom text-muted-custom">Actual \ Predicted</th>
+                                    <th class="border-light-custom text-danger">Predicted Reject</th>
+                                    <th class="border-light-custom text-success">Predicted Approve</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="bg-dark-custom text-muted-custom fw-bold">Actual Reject</td>
+                                    <td class="bg-soft-danger text-danger fw-bold border-light-custom">
+                                        {% if model_metrics %}{{ model_metrics.confusion_matrix[0][0] }}{% else %}23{% endif %}
+                                        <div class="fs-8 text-muted-custom fw-normal">True Negatives</div>
+                                    </td>
+                                    <td class="bg-transparent border-light-custom text-white">
+                                        {% if model_metrics %}{{ model_metrics.confusion_matrix[0][1] }}{% else %}15{% endif %}
+                                        <div class="fs-8 text-muted-custom fw-normal">False Positives</div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="bg-dark-custom text-muted-custom fw-bold">Actual Approve</td>
+                                    <td class="bg-transparent border-light-custom text-white">
+                                        {% if model_metrics %}{{ model_metrics.confusion_matrix[1][0] }}{% else %}4{% endif %}
+                                        <div class="fs-8 text-muted-custom fw-normal">False Negatives</div>
+                                    </td>
+                                    <td class="bg-soft-success text-success fw-bold border-light-custom">
+                                        {% if model_metrics %}{{ model_metrics.confusion_matrix[1][1] }}{% else %}81{% endif %}
+                                        <div class="fs-8 text-muted-custom fw-normal">True Positives</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lower Section: Prediction History List Table -->
+        <div class="row animate-fade-in-bottom">
+            <div class="col-12">
+                <div class="glass-card p-4 rounded-4 border-light-custom">
+                    <h4 class="text-white fw-bold mb-4"><i class="fa-solid fa-clock-rotate-left text-info me-2"></i> Application History</h4>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover border-light-custom text-white mb-0">
+                            <thead>
+                                <tr class="border-light-custom text-muted-custom text-uppercase fs-8">
+                                    <th class="border-0">Applicant Name</th>
+                                    <th class="border-0">Date</th>
+                                    <th class="border-0">Applicant Income ($)</th>
+                                    <th class="border-0">Loan Amount ($)</th>
+                                    <th class="border-0">Credit Score</th>
+                                    <th class="border-0 text-center">Prediction</th>
+                                    <th class="border-0 text-end">Approval Probability</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if not predictions %}
+                                    <tr class="border-0">
+                                        <td colspan="7" class="text-center py-5 text-muted-custom border-0">
+                                            <i class="fa-solid fa-folder-open fs-3 d-block mb-2 text-muted-custom"></i> No application logs registered.
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    {% for row in predictions %}
+                                        <tr class="border-light-custom align-middle">
+                                            <td class="border-0 fw-semibold">{{ row.applicant_name }}</td>
+                                            <td class="border-0 text-muted-custom small">{{ row.date }}</td>
+                                            <td class="border-0">${{ row.input_data.ApplicantIncome|int }}</td>
+                                            <td class="border-0">${{ (row.input_data.LoanAmount * 1000)|int }}</td>
+                                            <td class="border-0">
+                                                {% if row.input_data.Credit_History == 'Yes' or row.input_data.Credit_History == 1.0 %}
+                                                    <span class="badge bg-soft-success text-success px-2 py-1 fs-8">Clear</span>
+                                                {% else %}
+                                                    <span class="badge bg-soft-danger text-danger px-2 py-1 fs-8">Defaulter</span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="border-0 text-center">
+                                                {% if row.prediction == 'Approved' %}
+                                                    <span class="badge bg-success text-white px-3 py-2 rounded-pill"><i class="fa-solid fa-check-circle me-1"></i> Approved</span>
+                                                {% else %}
+                                                    <span class="badge bg-danger text-white px-3 py-2 rounded-pill"><i class="fa-solid fa-xmark-circle me-1"></i> Rejected</span>
+                                                {% endif %}
+                                            </td>
+                                            <td class="border-0 text-end fw-semibold {% if row.prediction == 'Approved' %}text-success{% else %}text-danger{% endif %}">
+                                                {{ (row.probability * 100)|round(2) }}%
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Include Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,141 @@
+{% extends 'layout.html' %}
+
+{% block title %}About SmartLoan AI - Machine Learning Framework{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container py-4">
+        <!-- Title Header -->
+        <div class="text-center mb-5 animate-fade-in">
+            <h1 class="display-5 fw-bold text-white mb-2">Project Architecture & Workflow</h1>
+            <p class="text-muted-custom">Learn how SmartLoan AI processes applicant data and generates predictions.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Left Side: Interactive Explanations -->
+            <div class="col-lg-8 animate-fade-in-left">
+                <!-- Card 1: What is this Project? -->
+                <div class="glass-card p-4 rounded-4 mb-4 border border-light-custom">
+                    <h3 class="text-info-gradient fw-bold mb-3"><i class="fa-solid fa-graduation-cap me-2"></i> Project Overview</h3>
+                    <p class="text-muted-custom">
+                        <strong>SmartLoan AI</strong> is an internship-level, full-stack Machine Learning application developed to predict whether a credit applicant is likely to be approved. Banks receive thousands of loan requests daily; manually checking their profiles is slow and prone to human error. This system automates the preliminary vetting using predictive intelligence.
+                    </p>
+                    <p class="text-muted-custom mb-0">
+                        Designed with simplicity in mind, it utilizes a clean <strong>Flask backend</strong>, a responsive <strong>Bootstrap frontend</strong>, and logs prediction data directly into a <strong>MongoDB</strong> database, with automated local <strong>SQLite fallback</strong>.
+                    </p>
+                </div>
+
+                <!-- Card 2: What is Machine Learning & Random Forest? -->
+                <div class="glass-card p-4 rounded-4 mb-4 border border-light-custom">
+                    <h3 class="text-success fw-bold mb-3"><i class="fa-solid fa-brain me-2"></i> Machine Learning & Algorithm</h3>
+                    <p class="text-muted-custom">
+                        <strong>Machine Learning (ML)</strong> is a sub-field of Artificial Intelligence where software learns patterns directly from historical data, rather than being programmed with manual rules. 
+                    </p>
+                    <h5 class="text-white fw-bold mt-4 mb-2">How the Random Forest Classifier Works:</h5>
+                    <p class="text-muted-custom">
+                        The core engine of this project is the <strong>Random Forest Classifier</strong>. You can explain it in your viva with this simple analogy:
+                    </p>
+                    <blockquote class="bg-dark-custom p-3 rounded-3 border-start border-info border-3 text-muted-custom fs-7 italic">
+                        "If you want to buy a car, instead of asking just one expert (a single Decision Tree), you ask 100 random people (an ensemble of Decision Trees). Each person examines different features of the car and votes. The car with the most votes is your final choice. Similarly, Random Forest aggregates the decisions of multiple independent Decision Trees to deliver a stable, accurate prediction."
+                    </blockquote>
+                    <p class="text-muted-custom mb-0">
+                        This model achieves a strong <strong>84.55% accuracy</strong>, heavily driven by the applicant's <strong>Credit History</strong>, which indicates their historical reliability.
+                    </p>
+                </div>
+
+                <!-- Card 3: Preprocessing Pipeline Workflow -->
+                <div class="glass-card p-4 rounded-4 border border-light-custom">
+                    <h3 class="text-warning fw-bold mb-3"><i class="fa-solid fa-gears me-2"></i> Workflow Steps</h3>
+                    <div class="timeline mt-4">
+                        <!-- Step 1 -->
+                        <div class="d-flex mb-4">
+                            <div class="timeline-badge bg-info text-white me-3">1</div>
+                            <div>
+                                <h6 class="text-white fw-bold mb-1">Data Imputation</h6>
+                                <p class="text-muted-custom small mb-0">Null fields are cleaned. Median is used for numerical features (like Loan Amount) and Mode for categorical features (like Gender or Dependents).</p>
+                            </div>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="d-flex mb-4">
+                            <div class="timeline-badge bg-info text-white me-3">2</div>
+                            <div>
+                                <h6 class="text-white fw-bold mb-1">Manual Encoding</h6>
+                                <p class="text-muted-custom small mb-0">Categories (Yes/No, Graduate/Undergraduate) are mapped to integers (1/0) because algorithms only compute numerical arrays.</p>
+                            </div>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="d-flex mb-4">
+                            <div class="timeline-badge bg-info text-white me-3">3</div>
+                            <div>
+                                <h6 class="text-white fw-bold mb-1">Train-Test Split</h6>
+                                <p class="text-muted-custom small mb-0">Historical dataset is divided: 80% for training the trees, and 20% reserved for verifying model accuracy.</p>
+                            </div>
+                        </div>
+                        <!-- Step 4 -->
+                        <div class="d-flex mb-0">
+                            <div class="timeline-badge bg-success text-white me-3">4</div>
+                            <div>
+                                <h6 class="text-white fw-bold mb-1">Evaluation & Logging</h6>
+                                <p class="text-muted-custom small mb-0">The application form feeds details to the model, predicts the result in <0.1s, saves the details to MongoDB, and displays them.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Dataset details -->
+            <div class="col-lg-4 animate-fade-in-right">
+                <div class="glass-card p-4 rounded-4 border border-light-custom h-100">
+                    <h4 class="text-white fw-bold mb-4"><i class="fa-solid fa-list-check text-info me-2"></i> Input Features</h4>
+                    
+                    <div class="list-group list-group-flush bg-transparent">
+                        <div class="list-group-item bg-transparent text-white border-light-custom px-0 py-2">
+                            <span class="fw-semibold text-info d-block">Credit_History</span>
+                            <small class="text-muted-custom">Does the applicant have a credit score history? (1 = Yes, 0 = No). *Most important feature*</small>
+                        </div>
+                        <div class="list-group-item bg-transparent text-white border-light-custom px-0 py-2">
+                            <span class="fw-semibold text-info d-block">ApplicantIncome / CoapplicantIncome</span>
+                            <small class="text-muted-custom">Monthly income of applicant and co-applicant ($/currency).</small>
+                        </div>
+                        <div class="list-group-item bg-transparent text-white border-light-custom px-0 py-2">
+                            <span class="fw-semibold text-info d-block">LoanAmount</span>
+                            <small class="text-muted-custom">Requested loan amount (in thousands).</small>
+                        </div>
+                        <div class="list-group-item bg-transparent text-white border-light-custom px-0 py-2">
+                            <span class="fw-semibold text-info d-block">Property_Area</span>
+                            <small class="text-muted-custom">Urban, Semiurban, or Rural location of property.</small>
+                        </div>
+                        <div class="list-group-item bg-transparent text-white border-light-custom px-0 py-2">
+                            <span class="fw-semibold text-info d-block">Married / Dependents</span>
+                            <small class="text-muted-custom">Marital status and count of dependents (0, 1, 2, 3+).</small>
+                        </div>
+                        <div class="list-group-item bg-transparent text-white border-0 px-0 py-2 pb-0">
+                            <span class="fw-semibold text-info d-block">Education / Self_Employed</span>
+                            <small class="text-muted-custom">Graduate status and whether applicant is self-employed.</small>
+                        </div>
+                    </div>
+                    
+                    <!-- Small model metrics inside card -->
+                    {% if metadata %}
+                    <div class="mt-4 pt-4 border-top border-light-custom">
+                        <h6 class="text-white fw-bold mb-2">Training Performance</h6>
+                        <div class="d-flex justify-content-between text-muted-custom small mb-1">
+                            <span>Accuracy:</span>
+                            <span class="text-success fw-semibold">{{ metadata.metrics.accuracy * 100 }}%</span>
+                        </div>
+                        <div class="d-flex justify-content-between text-muted-custom small mb-1">
+                            <span>Precision:</span>
+                            <span class="text-white">{{ metadata.metrics.precision * 100 }}%</span>
+                        </div>
+                        <div class="d-flex justify-content-between text-muted-custom small">
+                            <span>F1 Score:</span>
+                            <span class="text-white">{{ metadata.metrics.f1_score * 100 }}%</span>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

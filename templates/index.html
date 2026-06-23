@@ -1,0 +1,129 @@
+{% extends 'layout.html' %}
+
+{% block title %}SmartLoan AI - Intelligent Loan Approval Prediction{% endblock %}
+
+{% block content %}
+<!-- Hero Section with Premium Styling -->
+<section class="hero-section py-5 d-flex align-items-center">
+    <div class="container py-4">
+        <div class="row align-items-center">
+            <!-- Hero Left: Title & Buttons -->
+            <div class="col-lg-6 text-center text-lg-start animate-fade-in-left">
+                <span class="badge bg-soft-info text-info mb-3 px-3 py-2 fs-7 fw-semibold text-uppercase tracking-wider">
+                    <i class="fa-solid fa-bolt me-1"></i> Next-Gen Credit Evaluation
+                </span>
+                <h1 class="display-4 fw-bold text-white mb-3">
+                    Intelligent Loan Approval <span class="text-info-gradient">Predictor</span>
+                </h1>
+                <p class="lead text-muted-custom mb-4">
+                    SmartLoan AI uses Machine Learning to analyze applicants' profiles and evaluate approval probability in seconds. Optimize risk management with data-driven decision trees.
+                </p>
+                <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3">
+                    <a href="{{ url_for('apply') }}" class="btn btn-info btn-lg text-white px-4 py-3 shadow-lg hover-scale">
+                        <i class="fa-solid fa-paper-plane me-2"></i> Apply for Loan
+                    </a>
+                    <a href="{{ url_for('about') }}" class="btn btn-outline-light btn-lg px-4 py-3 hover-scale">
+                        <i class="fa-solid fa-circle-info me-2"></i> Learn More
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Hero Right: Interactive Dashboard Widget Image / Vector SVG -->
+            <div class="col-lg-6 mt-5 mt-lg-0 text-center animate-fade-in-right">
+                <div class="hero-image-wrapper p-4 rounded-5 glass-card shadow-2xl">
+                    <div class="d-flex align-items-center justify-content-between mb-4 border-bottom border-light-custom pb-3">
+                        <div class="d-flex align-items-center">
+                            <span class="dot-btn bg-danger me-2"></span>
+                            <span class="dot-btn bg-warning me-2"></span>
+                            <span class="dot-btn bg-success"></span>
+                        </div>
+                        <span class="text-muted-custom small"><i class="fa-solid fa-lock me-1"></i> SSL SECURED SYSTEM</span>
+                    </div>
+                    
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="metric-card p-3 rounded-4 text-start">
+                                <span class="text-muted-custom d-block mb-1 small text-uppercase">Model Accuracy</span>
+                                <span class="h3 fw-bold text-white">84.55%</span>
+                                <div class="progress mt-2 bg-dark-custom" style="height: 5px;">
+                                    <div class="progress-bar bg-info" style="width: 84.55%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="metric-card p-3 rounded-4 text-start">
+                                <span class="text-muted-custom d-block mb-1 small text-uppercase">Evaluation Speed</span>
+                                <span class="h3 fw-bold text-success">< 0.1s</span>
+                                <div class="progress mt-2 bg-dark-custom" style="height: 5px;">
+                                    <div class="progress-bar bg-success" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="metric-card p-4 rounded-4 text-center mt-2">
+                                <i class="fa-solid fa-circle-nodes fs-1 text-info mb-3"></i>
+                                <h5 class="text-white fw-bold mb-1">Random Forest Ensemble</h5>
+                                <p class="text-muted-custom small mb-0">Harnessing 100 Decision Trees to predict financial credibility based on applicant inputs.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-5 bg-darker-custom">
+    <div class="container py-4 text-center">
+        <h2 class="fw-bold text-white mb-2">Why SmartLoan AI?</h2>
+        <p class="text-muted-custom mb-5 max-w-2xl mx-auto">Providing advanced tools that make complex financial predictions accessible, interactive, and transparent.</p>
+        
+        <div class="row g-4 mt-2">
+            <!-- Feature 1 -->
+            <div class="col-md-4">
+                <div class="feature-card p-4 rounded-4 h-100 hover-translate">
+                    <div class="icon-circle bg-soft-info text-info mb-4">
+                        <i class="fa-solid fa-brain fs-3"></i>
+                    </div>
+                    <h4 class="text-white fw-bold">Intelligent Prediction</h4>
+                    <p class="text-muted-custom">Trained on the Kaggle Loan Prediction Dataset utilizing ensemble classifier model techniques for robust assessment.</p>
+                </div>
+            </div>
+            <!-- Feature 2 -->
+            <div class="col-md-4">
+                <div class="feature-card p-4 rounded-4 h-100 hover-translate">
+                    <div class="icon-circle bg-soft-success text-success mb-4">
+                        <i class="fa-solid fa-database fs-3"></i>
+                    </div>
+                    <h4 class="text-white fw-bold">Live DB Storage</h4>
+                    <p class="text-muted-custom">Integrates with a MongoDB server to log applications in real time, with automatic SQLite fallback for high reliability.</p>
+                </div>
+            </div>
+            <!-- Feature 3 -->
+            <div class="col-md-4">
+                <div class="feature-card p-4 rounded-4 h-100 hover-translate">
+                    <div class="icon-circle bg-soft-warning text-warning mb-4">
+                        <i class="fa-solid fa-chart-line fs-3"></i>
+                    </div>
+                    <h4 class="text-white fw-bold">Analytics Dashboard</h4>
+                    <p class="text-muted-custom">Visualize total counts, approvals, and income statistics dynamically through responsive charts powered by Chart.js.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5">
+    <div class="container py-4 text-center">
+        <div class="cta-box p-5 rounded-5 glass-card shadow-lg">
+            <h2 class="text-white fw-bold mb-3">Ready to evaluate financial feasibility?</h2>
+            <p class="text-muted-custom mb-4 max-w-xl mx-auto">Fill out the smart application form. Provide details such as applicant income, credit score, and property area to obtain prediction analysis.</p>
+            <a href="{{ url_for('apply') }}" class="btn btn-info btn-lg text-white px-5 py-3 hover-scale shadow-lg">
+                Get Started Now <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

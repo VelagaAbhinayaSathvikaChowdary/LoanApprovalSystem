@@ -1,0 +1,118 @@
+{% extends 'layout.html' %}
+
+{% block title %}Loan Evaluation Result - SmartLoan AI{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container py-4">
+        <div class="row justify-content-center animate-fade-in">
+            <div class="col-lg-10 col-xl-8">
+                
+                <!-- Decision-based styled card -->
+                <div class="glass-card rounded-5 p-5 border border-light-custom shadow-2xl text-center">
+                    
+                    {% if prediction == 'Approved' %}
+                        <!-- Approved Representation -->
+                        <div class="outcome-badge bg-soft-success text-success mb-4 mx-auto animate-bounce">
+                            <i class="fa-solid fa-circle-check fs-1"></i>
+                        </div>
+                        <h1 class="display-5 fw-bold text-white mb-2">Loan Prediction: <span class="text-success">Approved!</span></h1>
+                        <p class="text-muted-custom mb-5 px-3 max-w-xl mx-auto">
+                            Great news! The ML model predicts a high likelihood of approval for this profile. The applicant meets key financial stability parameters.
+                        </p>
+                    {% else %}
+                        <!-- Rejected Representation -->
+                        <div class="outcome-badge bg-soft-danger text-danger mb-4 mx-auto animate-bounce">
+                            <i class="fa-solid fa-circle-xmark fs-1"></i>
+                        </div>
+                        <h1 class="display-5 fw-bold text-white mb-2">Loan Prediction: <span class="text-danger">Rejected</span></h1>
+                        <p class="text-muted-custom mb-5 px-3 max-w-xl mx-auto">
+                            The machine learning model flags this application profile as high risk. Review details below to understand potential failure points.
+                        </p>
+                    {% endif %}
+
+                    <!-- Progress/Probability Gauges -->
+                    <div class="row g-4 mb-5 max-w-xl mx-auto">
+                        <!-- Approval Probability -->
+                        <div class="col-sm-6">
+                            <div class="metric-card p-4 rounded-4">
+                                <span class="text-muted-custom d-block mb-2 small text-uppercase fw-semibold">Approval Probability</span>
+                                <h2 class="fw-bold text-white mb-2">{{ probability }}%</h2>
+                                <div class="progress bg-dark-custom" style="height: 8px;">
+                                    <div class="progress-bar {% if prediction == 'Approved' %}bg-success{% else %}bg-danger{% endif %}" style="width: {{ probability }}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Model Confidence -->
+                        <div class="col-sm-6">
+                            <div class="metric-card p-4 rounded-4">
+                                <span class="text-muted-custom d-block mb-2 small text-uppercase fw-semibold">Decision Confidence</span>
+                                <h2 class="fw-bold text-info mb-2">{{ confidence }}%</h2>
+                                <div class="progress bg-dark-custom" style="height: 8px;">
+                                    <div class="progress-bar bg-info" style="width: {{ confidence }}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Friendly Viva Explanation -->
+                    <div class="bg-dark-custom text-start p-4 rounded-4 mb-5 border-start border-3 {% if prediction == 'Approved' %}border-success{% else %}border-danger{% endif %}">
+                        <h5 class="text-white fw-bold mb-3"><i class="fa-solid fa-circle-question text-info me-2"></i> Explanation of this Prediction</h5>
+                        
+                        {% if prediction == 'Approved' %}
+                            <p class="text-muted-custom small mb-0">
+                                This decision is heavily influenced by the presence of a **clear Credit History** (Credit History Score = Yes) and a sound **Income-to-Loan Ratio**. 
+                                The Random Forest Classifier voted in favor because applicants with past credit records have a statistically higher repayment probability.
+                            </p>
+                        {% else %}
+                            <p class="text-muted-custom small mb-3">
+                                The rejection vote is commonly driven by **Credit History details** or **Income limits**. 
+                                In the training dataset, applicants with a missing or negative credit history score (Credit History = No) were rejected 92% of the time, regardless of high income.
+                            </p>
+                            <h6 class="text-white small fw-bold mb-2">How to improve eligibility:</h6>
+                            <ul class="text-muted-custom small mb-0 ps-3">
+                                <li>Clear existing credit card dues and outstanding loans.</li>
+                                <li>Reduce the requested loan amount relative to income.</li>
+                                <li>Apply with a Co-applicant who possesses strong monthly earnings.</li>
+                            </ul>
+                        {% endif %}
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="{{ url_for('apply') }}" class="btn btn-outline-light px-4 py-3">
+                            <i class="fa-solid fa-rotate-left me-2"></i> Submit Another Application
+                        </a>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-info text-white px-4 py-3 shadow-lg">
+                            <i class="fa-solid fa-chart-line me-2"></i> View Dashboard & History
+                        </a>
+                    </div>
+                    
+                </div>
+                
+                <!-- Submitted Details Collapsible -->
+                <div class="mt-4 text-center">
+                    <button class="btn btn-link text-muted-custom text-decoration-none" type="button" data-bs-toggle="collapse" data-bs-target="#submittedDetails" aria-expanded="false">
+                        Show Submitted Application Parameters <i class="fa-solid fa-chevron-down ms-1"></i>
+                    </button>
+                    
+                    <div class="collapse mt-3 text-start" id="submittedDetails">
+                        <div class="glass-card p-4 rounded-4 border border-light-custom">
+                            <h6 class="text-white fw-bold mb-3">Form Parameters:</h6>
+                            <div class="row g-3">
+                                {% for col, val in raw_inputs.items() %}
+                                    <div class="col-6 col-sm-4 col-md-3">
+                                        <span class="text-muted-custom d-block fs-8">{{ col }}</span>
+                                        <span class="text-white fw-semibold small">{{ val }}</span>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

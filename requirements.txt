@@ -1,0 +1,6 @@
+Flask
+pymongo
+pandas
+numpy
+scikit-learn
+jinja2

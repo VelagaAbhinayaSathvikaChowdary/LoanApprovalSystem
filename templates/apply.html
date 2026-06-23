@@ -1,0 +1,225 @@
+{% extends 'layout.html' %}
+
+{% block title %}Apply for Loan - SmartLoan AI{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-8 animate-fade-in">
+                
+                <!-- Back Link -->
+                <a href="{{ url_for('index') }}" class="text-info-gradient text-decoration-none d-inline-flex align-items-center mb-4 hover-translate-x-left">
+                    <i class="fa-solid fa-arrow-left me-2"></i> Back to Home
+                </a>
+                
+                <!-- Form Card -->
+                <div class="glass-card rounded-5 p-4 p-md-5 border border-light-custom shadow-2xl">
+                    <div class="text-center mb-5 border-bottom border-light-custom pb-4">
+                        <i class="fa-solid fa-file-invoice-dollar fs-1 text-info mb-3"></i>
+                        <h2 class="text-white fw-bold">Loan Application Profile</h2>
+                        <p class="text-muted-custom">Provide correct applicant details. The intelligence model evaluates financial standing and predicts approval probability.</p>
+                    </div>
+                    
+                    <form action="{{ url_for('apply') }}" method="POST" class="needs-validation" id="loanForm" novalidate>
+                        <!-- Section 1: Basic Information -->
+                        <h5 class="text-info fw-bold mb-4 border-start border-info border-3 ps-2">1. Personal Information</h5>
+                        <div class="row g-4 mb-5">
+                            <!-- Applicant Name -->
+                            <div class="col-md-6">
+                                <label for="applicant_name" class="form-label text-white fw-medium">Full Name <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-dark-custom border-light-custom text-muted-custom"><i class="fa-solid fa-user"></i></span>
+                                    <input type="text" class="form-control bg-transparent border-light-custom text-white" id="applicant_name" name="applicant_name" placeholder="John Doe" required>
+                                </div>
+                                <div class="invalid-feedback">Please enter the applicant's name.</div>
+                            </div>
+                            
+                            <!-- Gender -->
+                            <div class="col-md-6">
+                                <label for="gender" class="form-label text-white fw-medium">Gender <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-dark-custom border-light-custom text-muted-custom"><i class="fa-solid fa-venus-mars"></i></span>
+                                    <select class="form-select bg-transparent border-light-custom text-white" id="gender" name="gender" required>
+                                        <option value="" disabled selected class="bg-dark-custom text-white">Select Gender</option>
+                                        <option value="Male" class="bg-dark-custom text-white">Male</option>
+                                        <option value="Female" class="bg-dark-custom text-white">Female</option>
+                                    </select>
+                                </div>
+                                <div class="invalid-feedback">Please select a gender.</div>
+                            </div>
+                            
+                            <!-- Married -->
+                            <div class="col-md-6">
+                                <label for="married" class="form-label text-white fw-medium">Marital Status <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-dark-custom border-light-custom text-muted-custom"><i class="fa-solid fa-ring"></i></span>
+                                    <select class="form-select bg-transparent border-light-custom text-white" id="married" name="married" required>
+                                        <option value="" disabled selected class="bg-dark-custom text-white">Are you married?</option>
+                                        <option value="Yes" class="bg-dark-custom text-white">Married (Yes)</option>
+                                        <option value="No" class="bg-dark-custom text-white">Single (No)</option>
+                                    </select>
+                                </div>
+                                <div class="invalid-feedback">Please select marital status.</div>
+                            </div>
+                            
+                            <!-- Dependents -->
+                            <div class="col-md-6">
+                                <label for="dependents" class="form-label text-white fw-medium">Dependents <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-dark-custom border-light-custom text-muted-custom"><i class="fa-solid fa-children"></i></span>
+                                    <select class="form-select bg-transparent border-light-custom text-white" id="dependents" name="dependents" required>
+                                        <option value="" disabled selected class="bg-dark-custom text-white">Number of dependents</option>
+                                        <option value="0" class="bg-dark-custom text-white">0</option>
+                                        <option value="1" class="bg-dark-custom text-white">1</option>
+                                        <option value="2" class="bg-dark-custom text-white">2</option>
+                                        <option value="3+" class="bg-dark-custom text-white">3+</option>
+                                    </select>
+                                </div>
+                                <div class="invalid-feedback">Please select count of dependents.</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Section 2: Education & Employment -->
+                        <h5 class="text-info fw-bold mb-4 border-start border-info border-3 ps-2">2. Education & Employment</h5>
+                        <div class="row g-4 mb-5">
+                            <!-- Education -->
+                            <div class="col-md-6">
+                                <label for="education" class="form-label text-white fw-medium">Education <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-dark-custom border-light-custom text-muted-custom"><i class="fa-solid fa-user-graduate"></i></span>
+                                    <select class="form-select bg-transparent border-light-custom text-white" id="education" name="education" required>
+                                        <option value="" disabled selected class="bg-dark-custom text-white">Select Education Level</option>
+                                        <option value="Graduate" class="bg-dark-custom text-white">Graduate</option>
+                                        <option value="Not Graduate" class="bg-dark-custom text-white">Undergraduate (Not Graduate)</option>
+                                    </select>
+                                </div>
+                                <div class="invalid-feedback">Please select education status.</div>
+                            </div>
+                            
+                            <!-- Self Employed -->
+                            <div class="col-md-6">
+                                <label for="self_employed" class="form-label text-white fw-medium">Self Employed <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-dark-custom border-light-custom text-muted-custom"><i class="fa-solid fa-briefcase"></i></span>
+                                    <select class="form-select bg-transparent border-light-custom text-white" id="self_employed" name="self_employed" required>
+                                        <option value="" disabled selected class="bg-dark-custom text-white">Are you self employed?</option>
+                                        <option value="Yes" class="bg-dark-custom text-white">Yes</option>
+                                        <option value="No" class="bg-dark-custom text-white">No (Salaried Employee)</option>
+                                    </select>
+                                </div>
+                                <div class="invalid-feedback">Please select employment type.</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Section 3: Financial Details -->
+                        <h5 class="text-info fw-bold mb-4 border-start border-info border-3 ps-2">3. Financial & Credit Details</h5>
+                        <div class="row g-4 mb-5">
+                            <!-- Applicant Income -->
+                            <div class="col-md-6">
+                                <label for="applicant_income" class="form-label text-white fw-medium">Applicant Monthly Income ($) <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-dark-custom border-light-custom text-muted-custom"><i class="fa-solid fa-wallet"></i></span>
+                                    <input type="number" class="form-control bg-transparent border-light-custom text-white" id="applicant_income" name="applicant_income" placeholder="e.g. 5000" min="0" required>
+                                </div>
+                                <div class="invalid-feedback">Please enter a valid monthly income.</div>
+                            </div>
+                            
+                            <!-- Coapplicant Income -->
+                            <div class="col-md-6">
+                                <label for="coapplicant_income" class="form-label text-white fw-medium">Coapplicant Monthly Income ($)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-dark-custom border-light-custom text-muted-custom"><i class="fa-solid fa-handshake"></i></span>
+                                    <input type="number" class="form-control bg-transparent border-light-custom text-white" id="coapplicant_income" name="coapplicant_income" placeholder="e.g. 2000 (Enter 0 if none)" min="0" value="0">
+                                </div>
+                                <div class="invalid-feedback">Please enter a valid co-applicant income.</div>
+                            </div>
+                            
+                            <!-- Loan Amount -->
+                            <div class="col-md-6">
+                                <label for="loan_amount" class="form-label text-white fw-medium">Loan Amount (in Thousands, e.g. 150 = $150,000) <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-dark-custom border-light-custom text-muted-custom"><i class="fa-solid fa-dollar-sign"></i></span>
+                                    <input type="number" class="form-control bg-transparent border-light-custom text-white" id="loan_amount" name="loan_amount" placeholder="e.g. 150" min="1" required>
+                                </div>
+                                <div class="invalid-feedback">Please enter a valid loan amount.</div>
+                            </div>
+                            
+                            <!-- Loan Amount Term -->
+                            <div class="col-md-6">
+                                <label for="loan_term" class="form-label text-white fw-medium">Loan Term (in Days, e.g. 360 = 1 Year) <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-dark-custom border-light-custom text-muted-custom"><i class="fa-solid fa-calendar-days"></i></span>
+                                    <select class="form-select bg-transparent border-light-custom text-white" id="loan_term" name="loan_term" required>
+                                        <option value="360" selected class="bg-dark-custom text-white">360 Days (Standard)</option>
+                                        <option value="180" class="bg-dark-custom text-white">180 Days (Half Year)</option>
+                                        <option value="240" class="bg-dark-custom text-white">240 Days</option>
+                                        <option value="480" class="bg-dark-custom text-white">480 Days</option>
+                                    </select>
+                                </div>
+                                <div class="invalid-feedback">Please select loan term duration.</div>
+                            </div>
+                            
+                            <!-- Credit History -->
+                            <div class="col-md-6">
+                                <label for="credit_history" class="form-label text-white fw-medium">Credit Score History Clear? <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-dark-custom border-light-custom text-muted-custom"><i class="fa-solid fa-credit-card"></i></span>
+                                    <select class="form-select bg-transparent border-light-custom text-white" id="credit_history" name="credit_history" required>
+                                        <option value="" disabled selected class="bg-dark-custom text-white">Do you have positive historical credit records?</option>
+                                        <option value="1.0" class="bg-dark-custom text-white">Yes, I have clear history / paid dues</option>
+                                        <option value="0.0" class="bg-dark-custom text-white">No, I have defaulted or have no history</option>
+                                    </select>
+                                </div>
+                                <div class="invalid-feedback">Please select credit history status.</div>
+                            </div>
+                            
+                            <!-- Property Area -->
+                            <div class="col-md-6">
+                                <label for="property_area" class="form-label text-white fw-medium">Property Area <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-dark-custom border-light-custom text-muted-custom"><i class="fa-solid fa-tree-city"></i></span>
+                                    <select class="form-select bg-transparent border-light-custom text-white" id="property_area" name="property_area" required>
+                                        <option value="" disabled selected class="bg-dark-custom text-white">Select Property Zone</option>
+                                        <option value="Urban" class="bg-dark-custom text-white">Urban (City)</option>
+                                        <option value="Semiurban" class="bg-dark-custom text-white">Semiurban (Suburbs)</option>
+                                        <option value="Rural" class="bg-dark-custom text-white">Rural (Country)</option>
+                                    </select>
+                                </div>
+                                <div class="invalid-feedback">Please select property zone.</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <div class="d-grid mt-5">
+                            <button type="submit" class="btn btn-info btn-lg text-white py-3 shadow-lg hover-scale">
+                                <i class="fa-solid fa-magnifying-glass-chart me-2"></i> Predict Loan Eligibility
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Bootstrap validation script
+    (function () {
+        'use strict'
+        var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms)
+            .forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+    })()
+</script>
+{% endblock %}
